@@ -1,0 +1,15 @@
+# The Vercel CLI does not read .gitignore. Without this file it would upload .env with its secrets.
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+supabase/.temp
+supabase/.branches
+
+# Not needed for the build
+node_modules
+dist
+*.tsbuildinfo
+playwright-report
+test-results
+coverage

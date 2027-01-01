@@ -1,0 +1,37 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Only settings that AfyaTech depends on are listed. "supabase config push" leaves everything
+  // that is not mentioned here as it is on the hosted project.
+  // env(NAME) values are read from the .env file in the project root.
+  "project_id": "afyatech",
+
+  "db": {
+    "major_version": 17,
+    // Copied to Supabase Vault by "supabase db push". The reminder job reads them from there.
+    "vault": {
+      "project_url": "env(VITE_SUPABASE_URL)",
+      "cron_secret": "env(CRON_SECRET)"
+    }
+  },
+
+  "auth": {
+    // The address of the dashboard. Password recovery links lead here.
+    "site_url": "env(APP_BASE_URL)",
+    "additional_redirect_urls": ["http://localhost:5173/**", "http://localhost:4173/**"],
+    // Nobody can create their own account. Administrators add staff in Settings > Staff accounts.
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 10,
+    "password_requirements": "lower_upper_letters_digits"
+  },
+
+  "functions": {
+    // sms-simulator, send-message, manage-users and system-status keep the default: the platform
+    // checks the signed-in user before the function runs.
+    //
+    // These three are called without a signed-in user and check their own secret.
+    "at-incoming": { "verify_jwt": false },
+    "at-delivery": { "verify_jwt": false },
+    "process-reminders": { "verify_jwt": false }
+  }
+}

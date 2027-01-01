@@ -164,7 +164,7 @@ State on 1 January 2027.
 
 **Still open, with the project owner**
 
-- [ ] Publish the dashboard on Vercel ([guide](DEPLOYMENT.md#10-dashboard-on-vercel))
+- [x] Dashboard published on Vercel: https://afyatech-io.vercel.app ([guide](DEPLOYMENT.md#10-dashboard-on-vercel))
 - [ ] Open the published dashboard on a real phone and in Safari
 - [ ] Clinical review of all health messages in both languages
 - [ ] Usability test with a group approved by the supervisor ([task sheet](TESTING.md#usability-test-to-be-done-with-people))

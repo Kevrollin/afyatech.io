@@ -41,7 +41,8 @@ const facilityIds = facilities.map((facility) => facility.id)
 async function removeDemoRecords() {
   // Mothers of the two demonstration facilities, with everything that hangs off them.
   must(await db.from('mothers').delete().in('facility_id', facilityIds).select('id'), 'Removing mothers')
-  must(await db.from('message_logs').delete().is('mother_id', null).eq('provider', 'simulator').select('id'), 'Removing messages')
+  // Messages of numbers that are not registered, also those from the sandbox of Africa's Talking.
+  must(await db.from('message_logs').delete().is('mother_id', null).select('id'), 'Removing messages')
   must(await db.from('webhook_events').delete().eq('provider', 'simulator').select('id'), 'Removing events')
   must(await db.from('audit_logs').delete().in('facility_id', facilityIds).select('id'), 'Removing activity')
   // The demonstration texts and accounts are written again below, so their history starts again too.

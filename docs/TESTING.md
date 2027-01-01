@@ -21,7 +21,7 @@ Further checks: `npm run lint` (code style), `npm run typecheck` (types of the d
 
 The browser tests use Edge, which is part of Windows. Another browser is chosen with the variable `E2E_BROWSER`: `chrome`, or `firefox`, `webkit` and `chromium` after `npx playwright install <name>`.
 
-They normally open `http://localhost:4173`, where browsers offer more than at other addresses without https. The variable `E2E_URL` names another address, for example the one that [a phone in the same Wi-Fi](DEMO_GUIDE.md#on-a-phone) uses. Leave out the tests that type a password there (`access.spec.ts`, and one in `administration.spec.ts`).
+They normally open `http://localhost:4173`, where browsers offer more than at other addresses without https. The variable `E2E_URL` names another address, for example the one that [a phone in the same Wi-Fi](DEMO_GUIDE.md#trying-a-change-on-a-phone-before-it-is-published) uses, or the published site. Leave out the tests that type a password there (`access.spec.ts`, and one in `administration.spec.ts`).
 
 If no test starts and the message says "failed to find the current suite", the terminal has opened the folder with a small drive letter (`c:\`). Type `cd C:\` followed by the rest of the path, with a capital letter, and start again.
 
@@ -37,7 +37,8 @@ Environment: Windows 11, Node.js 24.22, the hosted Supabase project "afyatech" (
 | `npm test` | 1 Jan 2027 | 347 of 347 passed (180 rules, 84 database, 83 interface) |
 | `npm run test:live` | 1 Jan 2027 | 25 of 25 passed |
 | Conversations through the real Africa's Talking Sandbox | 1 Jan 2027 | 11 messages in, 13 out, all as expected. The sandbox reported none as delivered. [Record](AFRICAS_TALKING_SETUP.md#test-record) |
-| `npm run test:e2e` | 1 Jan 2027 | 105 passed in Edge, none failed. 1 skipped on the computer size, because it concerns the menu of small screens. The phone size was tested at the address for [phones in the same Wi-Fi](DEMO_GUIDE.md#on-a-phone), the others on `localhost`. For the other browsers, see [Browsers](#browsers). |
+| `npm run test:e2e` | 1 Jan 2027 | 105 passed in Edge, none failed. 1 skipped on the computer size, because it concerns the menu of small screens. The phone size was tested at the address for [phones in the same Wi-Fi](DEMO_GUIDE.md#trying-a-change-on-a-phone-before-it-is-published), the others on `localhost`. For the other browsers, see [Browsers](#browsers). |
+| The published site, https://afyatech-io.vercel.app (`E2E_URL`) | 1 Jan 2027 | 31 of 31 passed in Edge: the demonstration and every page on the phone size, and two workflows on the computer size. The published files contain no secret. |
 | `npm run measure` | 31 Dec 2026 | All three targets met |
 
 After the round through all browsers, three small steps followed: the functions were published, the last migration was applied, and the functions were published again with clearer reasons for failed messages. `npm run test:live` passed after each step. The hosted project matches the code.
@@ -160,5 +161,5 @@ For the SMS side, read out the menu and three replies in both languages, and ask
 | Review of all health texts | Needs a qualified clinician | Clinical reviewer |
 | Reading of the Kiswahili texts | Needs a fluent health worker | Clinical reviewer |
 | Usability test | Needs people | Project owner |
-| Dashboard on real phones and in Safari | Needs the devices. [A phone in the same Wi-Fi](DEMO_GUIDE.md#on-a-phone) can open it before it is published. | Project owner |
-| Test of the online address on Vercel | The dashboard has not been published yet. It was tested as a production build with the same security headers. | Project owner |
+| Dashboard on real phones and in Safari | Needs the devices. Any phone can open the online address. | Project owner |
+| Links for password recovery | They lead to `localhost` until `APP_BASE_URL` contains the online address and `npx supabase config push` has been run ([steps](DEPLOYMENT.md#10-dashboard-on-vercel)). The demonstration accounts do not need them, because their addresses are invented. | Project owner |

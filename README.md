@@ -98,6 +98,6 @@ docs/                  Documentation
 
 ## State of the project
 
-Everything in the SRS is built, and the connection to Africa's Talking has been tested with its sandbox. Open are the clinical review of the health messages, a usability test with people, and publishing the dashboard on Vercel. Details are in the [test report](docs/TESTING.md#still-open).
+Everything in the SRS is built. The dashboard is online at https://afyatech-io.vercel.app, and the connection to Africa's Talking has been tested with its sandbox. Open are the clinical review of the health messages and a usability test with people. Details are in the [test report](docs/TESTING.md#still-open).
 
 Developed by Kelvin Mukaria as an academic project.

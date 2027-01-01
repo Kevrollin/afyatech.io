@@ -20,7 +20,6 @@ With less time, send only `MENU` and `1` in step 3, and shorten step 5.
 
 **In the weeks before**
 
-- [ ] [Publish the dashboard on Vercel](DEPLOYMENT.md#10-dashboard-on-vercel). The SRS plans this for the demonstration (section 2.4), and a phone can then open it anywhere.
 - [ ] Do the [usability test](TESTING.md#usability-test-to-be-done-with-people). The proposal announces it (section 3.4.2).
 - [ ] Show the supervisor the [decisions that refine the SRS](PLAN.md#2-where-the-documents-disagree-and-what-was-decided).
 
@@ -56,6 +55,10 @@ All four use the password `DEMO_PASSWORD` from the file `.env`. All people, faci
 
 ## On a phone
 
+Open https://afyatech-io.vercel.app in the browser of the phone and sign in with one of the accounts above. To try the side of a mother, open **SMS simulator**.
+
+### Trying a change on a phone before it is published
+
 The phone and the computer have to be in the same Wi-Fi.
 
 1. On the computer, build the dashboard and offer it to the Wi-Fi:
@@ -66,13 +69,13 @@ The phone and the computer have to be in the same Wi-Fi.
    ```
 
 2. The terminal shows an address after "Network", such as `http://192.168.1.20:4173`. Type it into the browser of the phone, including `http://`.
-3. Sign in with one of the accounts above. To try the side of a mother, open **SMS simulator**.
+3. Sign in as usual.
 
 Leave the terminal open while you use the phone. `Ctrl + C` ends it.
 
 If the phone cannot open the page, check that both are in the same Wi-Fi, and allow Node.js if Windows asks about the firewall. Some shared networks keep devices apart, for example in hotels or at universities. In that case switch on the hotspot of the phone, connect the computer to it and start again, because the address changes.
 
-Everybody in the same Wi-Fi can open the sign-in page at this address. So use it for tests only, and end it afterwards. Once the dashboard is published on Vercel, a phone opens it like any other website.
+Everybody in the same Wi-Fi can open the sign-in page at this address. So use it for tests only, and end it afterwards.
 
 ## Opening
 
